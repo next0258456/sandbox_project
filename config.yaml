@@ -1,0 +1,52 @@
+# ==============================================================================
+# CẤU HÌNH HỆ THỐNG JS DYNAMIC ANALYSIS SANDBOX
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Cấu hình Bot tương tác & Duyệt đồ thị DOM (Crawler / Stimulator Settings)
+# ------------------------------------------------------------------------------
+crawler:
+  # Độ sâu đệ quy duyệt giao diện (Đặt null hoặc 0 để KHÔNG GIỚI HẠN, duyệt đến khi hết DOM)
+  max_depth: null
+
+  # Tổng số hành động click tối đa (Đặt null hoặc 0 để KHÔNG GIỚI HẠN, chạy hết đồ thị)
+  max_total_actions: null
+
+  # Thời gian chờ tải trang ban đầu (milliseconds)
+  page_load_timeout_ms: 30000
+
+  # Khoảng nghỉ giữa các lần click (giây)
+  action_delay_secs: 1.0
+
+  # Bật/tắt phát hiện chu trình vòng lặp DOM Hash (Cycle Detection)
+  enable_cycle_detection: true
+
+# ------------------------------------------------------------------------------
+# 2. Cấu hình Đánh chặn & Sinkhole Server (Network & Interception Settings)
+# ------------------------------------------------------------------------------
+sinkhole:
+  # Cổng lắng nghe
+  http_port: 80
+  https_port: 443
+  raw_tcp_port: 9000
+
+  # Tần suất xả dữ liệu ra file Parquet (giây)
+  parquet_flush_interval_secs: 2
+
+  # Bỏ qua hoàn toàn giao thức SOAP (XML/WSDL)
+  bypass_soap: true
+
+  # Danh sách domain Whitelist an toàn (Được đánh dấu is_whitelisted = true trong Parquet)
+  whitelist_domains:
+    - "cdn.jsdelivr.net"
+    - "unpkg.com"
+    - "esm.sh"
+    - "cdnjs.cloudflare.com"
+    - "fonts.googleapis.com"
+    - "fonts.gstatic.com"
+    - "ajax.googleapis.com"
+    - "maps.google.com"
+    - "www.googletagmanager.com"
+    - "sp.zalo.me"
+    - "static.accesstrade.vn"
+    - "cdn.jsdelivr.net"

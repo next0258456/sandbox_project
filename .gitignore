@@ -1,0 +1,22 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Output log data files (chỉ giữ file .gitkeep để tránh đẩy log phân tích nặng lên repo)
+data/outputs/*.parquet
+!data/outputs/.gitkeep
+
+# Target project testing files (người dùng tự mount khi chạy)
+data/target_project/*
+!data/target_project/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

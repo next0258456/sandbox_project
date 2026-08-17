@@ -1,0 +1,57 @@
+version: '3.8'
+
+networks:
+  quarantine_net:
+    driver: bridge
+    internal: true
+
+services:
+  # -------------------------------------------------------------
+  # 1. Phân hệ Đánh chặn đa giao thức & Xuất dữ liệu Parquet
+  # -------------------------------------------------------------
+  sinkhole:
+    build:
+      context: ./sinkhole
+      dockerfile: Dockerfile
+    container_name: sandbox-sinkhole
+    networks:
+      quarantine_net:
+        aliases:
+          - cdn.jsdelivr.net
+          - unpkg.com
+          - cong-anh-nguyen-dispatch-log-sim.hf.space
+          - malicious-c2.internal-spoof.io
+          - sinkhole
+    volumes:
+      - ./data/outputs:/data/outputs
+      - ./sinkhole/rules:/app/rules
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  # -------------------------------------------------------------
+  # 2. Phân hệ Giam cầm: Browser Sandbox (Playwright Headless Bot)
+  # -------------------------------------------------------------
+  sandbox_runner:
+    build:
+      context: ./sandbox
+      dockerfile: Dockerfile
+    container_name: sandbox-runner
+    networks:
+      - quarantine_net
+    depends_on:
+      - sinkhole
+    volumes:
+      - ./data/target_project:/project:ro
+      - ./config.yaml:/app/config.yaml:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+    tmpfs:
+      - /tmp
+      - /run
+    mem_limit: 1024m
+    cpus: 1.5
