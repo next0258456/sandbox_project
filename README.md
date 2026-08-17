@@ -222,6 +222,6 @@ sandbox_project/
 
 > **CẢNH BÁO QUAN TRỌNG:**
 > 
-> 1. Công cụ này được phát triển **hoàn toàn cho mục đích nghiên cứu bảo mật, phân tích động mã độc (Dynamic Malware Analysis), kiểm thử an toàn thông tin (Security Auditing) và trích xuất Endpoint phục vụ tối ưu hóa phần mềm**.
-> 2. Người sử dụng công cụ phải hoàn toàn tự chịu trách nhiệm pháp lý đối với bất kỳ tệp mã nguồn hoặc dữ liệu nào được đưa vào phân tích trong môi trường này (**BYOC - Bring Your Own Code**).
-> 3. Tác giả và những người đóng góp vào dự án **không chịu bất kỳ trách nhiệm pháp lý nào** đối với mọi hành vi lạm dụng công cụ nhằm mục đích xâm nhập trái phép, vi phạm bản quyền hoặc các hoạt động phi pháp khác.
+> Đây là dự án cá nhân được tôi phát triển với mục đích nghiên cứu bảo mật, kiểm thử (audit) và phân tích hành vi của mã nguồn JavaScript trong môi trường cô lập.
+> 1. Trách nhiệm của bạn: Bạn hoàn toàn làm chủ và tự chịu trách nhiệm với các tệp tin hoặc đoạn mã mà bạn đưa vào phân tích **(BYOC - Bring Your Own Code)**.
+> 2. Trách nhiệm của tác giả: Tôi cung cấp công cụ này dưới dạng "nguyên bản" (as-is). Tôi sẽ **không chịu trách nhiệm** cho bất kỳ hành vi nào sử dụng công cụ này sai mục đích (ví dụ: trích xuất API trái phép, dịch ngược phần mềm, hoặc tấn công hệ thống của bên thứ ba).
